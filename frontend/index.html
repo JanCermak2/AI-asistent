@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Levý panel s konverzacemi -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">AI Asistent</div>
+                <button id="new-chat" class="new-chat-button">+ Nový chat</button>
+            </div>
+            <nav id="conversations" class="conversation-list">
+                <!-- položky konverzací doplní JS -->
+            </nav>
+        </aside>
+
+        <!-- Hlavní chat -->
+        <div class="chat-container">
+            <header class="chat-header">
+                <h1 class="chat-title">AI Chat</h1>
+
+                <div class="mode-switch">
+                    <button class="mode-button active" data-mode="assistant">Asistent</button>
+                    <button class="mode-button" data-mode="programmer">Programátor</button>
+                    <button class="mode-button" data-mode="teacher">Učitel</button>
+                </div>
+
+                <button id="reset-chat" type="button" class="reset-button">
+                    Reset
+                </button>
+            </header>
+
+            <main id="chat-log" class="chat-log">
+                <div id="chat-inner" class="chat-inner"></div>
+            </main>
+
+            <!-- návrhy promptů -->
+            <div id="prompt-suggestions" class="prompt-suggestions">
+                <!-- doplní JS podle režimu -->
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <textarea
+                    id="message-input"
+                    placeholder="Napiš zprávu... (Enter = odeslat, Shift+Enter = nový řádek)"
+                    rows="3"
+                ></textarea>
+                <button type="submit">Poslat</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Markdown parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

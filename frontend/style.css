@@ -1,0 +1,336 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Layout celé aplikace */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #e5e7eb;
+}
+
+.app-layout {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar s konverzacemi */
+
+.sidebar {
+    width: 260px;
+    background: #020617;
+    color: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 8px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.new-chat-button {
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #4b5563;
+    background: #111827;
+    color: #e5e7eb;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.new-chat-button:hover {
+    background: #1f2937;
+}
+
+.conversation-list {
+    flex: 1;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px 0;
+}
+
+/* jedna konverzace v listu */
+.conversation-item {
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    color: #e5e7eb;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.conversation-item:hover {
+    background: #111827;
+}
+
+.conversation-item.active {
+    background: #1d4ed8;
+}
+
+.conversation-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-actions {
+    display: flex;
+    gap: 2px;
+}
+
+.icon-button {
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 0 3px;
+    font-size: 13px;
+}
+
+.icon-button:hover {
+    color: #e5e7eb;
+}
+
+/* Hlavní chat okno */
+
+.chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f9fafb;
+}
+
+/* horní lišta + režimy */
+
+.chat-header {
+    padding: 10px 16px;
+    background: #111827;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-title {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* režimy */
+
+.mode-switch {
+    display: flex;
+    gap: 6px;
+    margin-left: 16px;
+}
+
+.mode-button {
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid #4b5563;
+    background: #020617;
+    color: #e5e7eb;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.mode-button.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.reset-button {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #4b5563;
+    background: #111827;
+    color: #f9fafb;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: #1f2937;
+}
+
+/* oblast s chatem */
+
+.chat-log {
+    flex: 1;
+    padding: 16px 0;
+    overflow-y: auto;
+    background: #f3f4f6;
+}
+
+/* vnitřní sloupec s bublinami – jako ChatGPT */
+.chat-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* zprávy */
+
+.message {
+    max-width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+
+    /* animace příchodu */
+    opacity: 0;
+    transform: translateY(4px);
+    animation: message-in 0.18s ease-out forwards;
+}
+
+.message.user {
+    margin-left: auto;
+    background: #2563eb;
+    color: white;
+    border-bottom-right-radius: 0;
+}
+
+.message.bot {
+    margin-right: auto;
+    background: white;
+    color: #111827;
+    border-bottom-left-radius: 0;
+}
+
+/* loading bublina */
+.message.loading {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* Markdown uvnitř botí bubliny */
+.message.bot p {
+    margin: 0 0 6px 0;
+}
+
+.message.bot ul,
+.message.bot ol {
+    margin: 0 0 6px 18px;
+    padding-left: 18px;
+}
+
+.message.bot li {
+    margin-bottom: 2px;
+}
+
+.message.bot h3 {
+    margin: 0 0 4px 0;
+    font-size: 15px;
+}
+
+/* návrhy promptů */
+
+.prompt-suggestions {
+    padding: 8px 24px 6px;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.suggestion-chip {
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    font-size: 12px;
+    padding: 4px 10px;
+    cursor: pointer;
+    color: #374151;
+}
+
+.suggestion-chip:hover {
+    background: #f3f4f6;
+}
+
+/* spodní input bar */
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px 24px;
+    border-top: none; /* odděluje to už .prompt-suggestions */
+    background: #f9fafb;
+}
+
+#message-input {
+    flex: 1;
+    resize: none;
+    padding: 10px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+}
+
+.chat-form button[type="submit"] {
+    padding: 0 20px;
+    border: none;
+    border-radius: 999px;
+    background: #2563eb;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.chat-form button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+.chat-form button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* animace zpráv */
+
+@keyframes message-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* responsivita – na úzkých displejích schováme sidebar */
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    .app-layout {
+        flex-direction: column;
+    }
+    .chat-container {
+        height: 100vh;
+    }
+}
